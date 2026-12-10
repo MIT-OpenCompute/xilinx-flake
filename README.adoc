@@ -95,6 +95,22 @@ executables instead:
 nix run github:MIT-OpenCompute/xilinx-flake#fix-desktop-entries
 ....
 
+==== If the Vitis Unified IDE opens no window
+
+AMD's `vitis` launcher starts the IDE in the background and discards its output.
+When the IDE fails to start, that looks like "nothing happens" even though
+`vitis-ide`, `vitis-server` and the Java server processes are running. To see
+what the IDE is actually doing, keep it in the foreground and enable its
+output:
+
+....
+VITIS_ENABLE_LAUNCH_OUTPUT=true nix run github:MIT-OpenCompute/xilinx-flake#vitis -- --wait
+....
+
+If a previous launch is stuck, kill the leftover `vitis-ide` and `rigel_server`
+processes. Clearing the per-version cache under `~/.Xilinx/Vitis/<version>`
+helps when the IDE starts but its window never appears.
+
 It's likely you'd like to make the FHS environment survive garbage
 collections and add a desktop launcher to your system. To do that you can
 follow one of the following paths according to your setup.

@@ -18,6 +18,12 @@ pkgs:
   libxi
   libxft
   libxcb
+  # Used by the unified IDE's native modules: native-keymap (keymapping.node)
+  # and keytar (keytar.node) respectively. The IDE still loads without them,
+  # but throws "node-loader: libxkbfile.so.1" in the backend log and keyboard
+  # layout detection / secure storage fail.
+  libxkbfile
+  libsecret
   # common requirements
   freetype
   fontconfig
@@ -27,6 +33,11 @@ pkgs:
   libxcrypt-legacy
   libdrm
   libgbm
+  # The Vitis Unified IDE (2025.1+) is an Electron app whose binary links
+  # against libudev.so.1. Without it the IDE exits before creating a window,
+  # printing only "error while loading shared libraries: libudev.so.1" (or
+  # silently, because the vendor launcher redirects its output to /dev/null).
+  udev
   mesa
   libGL
   pixman
